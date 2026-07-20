@@ -1,130 +1,363 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy 22nd Birthday Imeldea!</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 100%);
-            color: #4a148c;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            text-align: center;
-            overflow-x: hidden;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selamat Ulang Tahun, Faqih! 🎉</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,900;1,600&family=Space+Grotesk:wght@400;500;700&display=swap');
 
-        .container {
-            background: rgba(255, 255, 255, 0.8);
-            padding: 40px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            max-width: 600px;
-            margin: 20px;
-            animation: fadeIn 2s ease-in-out;
-        }
+  :root{
+    --ink:#1c1330;
+    --paper:#fff3e0;
+    --sunset1:#ff6b6b;
+    --sunset2:#ffa94d;
+    --grape:#845ec2;
+    --gold:#ffd93d;
+    --teal:#2ec4b6;
+  }
 
-        h1 {
-            font-family: 'Dancing Script', cursive;
-            font-size: 3.5rem;
-            margin-bottom: 10px;
-            color: #d81b60;
-        }
+  *{ box-sizing:border-box; }
 
-        .age {
-            font-size: 5rem;
-            font-weight: 600;
-            color: #8e24aa;
-            margin: 0;
-            line-height: 1;
-        }
+  html{ scroll-behavior:smooth; }
 
-        p {
-            font-size: 1.1rem;
-            line-height: 1.6;
-        }
+  body{
+    margin:0;
+    background: linear-gradient(180deg, #2b1750 0%, #4a2a7a 35%, #a83279 70%, #ff8552 100%);
+    font-family:'Space Grotesk', sans-serif;
+    color:var(--paper);
+    overflow-x:hidden;
+    min-height:100vh;
+  }
 
-        .btn {
-            background-color: #d81b60;
-            color: white;
-            padding: 12px 25px;
-            border: none;
-            border-radius: 25px;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: transform 0.3s;
-            text-decoration: none;
-            display: inline-block;
-            margin-top: 20px;
-        }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+  }
 
-        .btn:hover {
-            transform: scale(1.1);
-            background-color: #ad1457;
-        }
+  /* ---------- Confetti ---------- */
+  .confetti-layer{
+    position:fixed; inset:0; pointer-events:none; z-index:2; overflow:hidden;
+  }
+  .confetti{
+    position:absolute; top:-5%;
+    width:10px; height:16px;
+    opacity:0.9;
+    animation: fall linear infinite;
+  }
+  @keyframes fall{
+    to{ transform: translateY(110vh) rotate(540deg); }
+  }
 
-        /* Animasi */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding: 6vh 6vw;
+    z-index:3;
+  }
 
-        .confetti {
-            position: absolute;
-            width: 10px;
-            height: 10px;
-            background-color: #f44336;
-            animation: fall 3s linear infinite;
-        }
+  .eyebrow{
+    font-size:0.95rem;
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:1.2rem;
+    font-weight:700;
+  }
 
-        @keyframes fall {
-            to { transform: translateY(100vh) rotate(360deg); }
-        }
-    </style>
+  .age-hero{
+    font-family:'Fraunces', serif;
+    font-weight:900;
+    font-size: clamp(7rem, 30vw, 15rem);
+    line-height:0.85;
+    background: linear-gradient(180deg, #fff3e0 0%, var(--gold) 55%, var(--sunset1) 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    filter: drop-shadow(0 8px 24px rgba(0,0,0,0.35));
+    margin:0;
+    position:relative;
+  }
+
+  .age-sub{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:600;
+    font-size: clamp(1.3rem, 4vw, 2.2rem);
+    margin-top:0.5rem;
+    color:var(--paper);
+  }
+
+  .name-line{
+    margin-top:2.4rem;
+    font-size: clamp(2rem, 6vw, 3.6rem);
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    color:#fff;
+  }
+  .name-line b{
+    color:var(--gold);
+    font-weight:900;
+  }
+
+  .subtext{
+    margin-top:1rem;
+    max-width:520px;
+    font-size:1.05rem;
+    line-height:1.6;
+    color:rgba(255,255,255,0.85);
+  }
+
+  .scroll-hint{
+    margin-top:3.5rem;
+    font-size:0.85rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:rgba(255,255,255,0.6);
+    animation: bob 2s ease-in-out infinite;
+  }
+  @keyframes bob{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(8px); }
+  }
+
+  /* ---------- Section: pesan ---------- */
+  .section{
+    position:relative;
+    z-index:3;
+    padding: 8vh 8vw;
+    max-width:760px;
+    margin:0 auto;
+  }
+
+  .card{
+    background: rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.18);
+    backdrop-filter: blur(10px);
+    border-radius:24px;
+    padding: 2.8rem 2.4rem;
+    text-align:center;
+  }
+
+  .card h2{
+    font-family:'Fraunces', serif;
+    font-weight:900;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    margin-top:0;
+    color: var(--gold);
+  }
+
+  .card p{
+    line-height:1.75;
+    font-size:1.05rem;
+    color:rgba(255,255,255,0.9);
+  }
+
+  .signoff{
+    margin-top:1.6rem;
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:1.2rem;
+    color:#fff;
+  }
+
+  /* ---------- 19 candles ---------- */
+  .candles-wrap{
+    text-align:center;
+  }
+  .candles-title{
+    font-family:'Fraunces', serif;
+    font-weight:900;
+    font-size: clamp(1.4rem, 3.6vw, 2rem);
+    margin-bottom:2.2rem;
+    color:#fff;
+  }
+  .candles{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+    max-width:640px;
+    margin:0 auto;
+  }
+  .candle{
+    width:14px;
+    height:46px;
+    background: linear-gradient(180deg, var(--sunset2), var(--sunset1));
+    border-radius:6px;
+    position:relative;
+    box-shadow: inset -2px 0 4px rgba(0,0,0,0.2);
+  }
+  .candle::before{
+    content:'';
+    position:absolute;
+    top:-16px; left:50%;
+    transform:translateX(-50%);
+    width:9px; height:16px;
+    background: radial-gradient(ellipse at bottom, var(--gold) 0%, var(--sunset1) 70%, transparent 100%);
+    border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: flicker 1.4s ease-in-out infinite;
+  }
+  @keyframes flicker{
+    0%,100%{ transform:translateX(-50%) scale(1); opacity:1; }
+    50%{ transform:translateX(-50%) scale(0.85,1.1); opacity:0.85; }
+  }
+  .candles-caption{
+    margin-top:1.6rem;
+    font-size:0.95rem;
+    color:rgba(255,255,255,0.7);
+  }
+
+  /* ---------- Wishes wall ---------- */
+  .wishes-title{
+    font-family:'Fraunces', serif;
+    font-weight:900;
+    text-align:center;
+    font-size: clamp(1.4rem, 3.6vw, 2rem);
+    color:#fff;
+    margin-bottom:2rem;
+  }
+  .wish-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap:1.1rem;
+  }
+  .wish{
+    background: rgba(255,255,255,0.09);
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:16px;
+    padding:1.4rem;
+    font-size:0.95rem;
+    line-height:1.6;
+    color:rgba(255,255,255,0.9);
+  }
+  .wish span{
+    display:block;
+    margin-top:0.7rem;
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    color:var(--gold);
+    font-size:0.9rem;
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    text-align:center;
+    padding: 5vh 6vw 8vh;
+    font-size:0.85rem;
+    color:rgba(255,255,255,0.55);
+    position:relative;
+    z-index:3;
+  }
+
+  .balloon{
+    position:fixed;
+    bottom:-20%;
+    z-index:2;
+    pointer-events:none;
+    animation: rise linear infinite;
+    opacity:0.85;
+  }
+  @keyframes rise{
+    to{ transform: translateY(-130vh) translateX(20px); }
+  }
+</style>
 </head>
 <body>
 
-    <div class="container">
-        <p>Happy Birthday!</p>
-        <h1>Imeldea Lintang Energa</h1>
-        <div class="age">22</div>
-        <p>Selamat ulang tahun yang ke-22, Kak Imeldea! <br> 
-        Semoga di usia yang baru ini, harimu selalu dipenuhi kebahagiaan, 
-        kesuksesan dalam segala hal, dan semua impianmu tercapai.</p>
-        
-        <button class="btn" onclick="celebrate()">Klik untuk Kejutan! 🎉</button>
-        <div id="message" style="margin-top: 20px; font-weight: bold; display: none;">
-            You are amazing, shine bright today and always! ✨
-        </div>
-    </div>
+<div class="confetti-layer" id="confettiLayer"></div>
+<div id="balloonLayer"></div>
 
-    <script>
-        function celebrate() {
-            document.getElementById('message').style.display = 'block';
-            for (let i = 0; i < 50; i++) {
-                createConfetti();
-            }
-        }
+<section class="hero">
+  <div class="eyebrow">Rekan kerja spesial hari ini</div>
+  <div class="age-hero">19</div>
+  <div class="age-sub">tahun perjalanan Faqih</div>
+  <div class="name-line">Selamat Ulang Tahun, <b>Faqih!</b> 🎂</div>
+  <p class="subtext">Satu tahun lagi bertambah — semoga makin banyak cerita seru, project yang lancar, dan alasan buat rayain bareng-bareng.</p>
+  <div class="scroll-hint">scroll ke bawah ↓</div>
+</section>
 
-        function createConfetti() {
-            const confetti = document.createElement('div');
-            confetti.classList.add('confetti');
-            confetti.style.left = Math.random() * 100 + 'vw';
-            confetti.style.backgroundColor = ['#ff4081', '#7c4dff', '#03a9f4', '#ffeb3b', '#4caf50'][Math.floor(Math.random() * 5)];
-            confetti.style.animationDuration = (Math.random() * 2 + 3) + 's';
-            confetti.style.opacity = Math.random();
-            document.body.appendChild(confetti);
-            
-            setTimeout(() => {
-                confetti.remove();
-            }, 5000);
-        }
-    </script>
+<section class="section">
+  <div class="card">
+    <h2>Untuk Faqih,</h2>
+    <p>
+      Terima kasih sudah jadi rekan kerja yang selalu bikin suasana kantor lebih hidup. Semoga di usia 19 ini, langkahmu makin mantap, rezekimu makin lancar, dan semua rencana baikmu dimudahkan jalannya.
+    </p>
+    <p>
+      Tetap jadi Faqih yang sekarang ya — yang selalu bisa diandalkan dan bikin kerja tim jadi lebih ringan. Selamat merayakan hari spesialmu!
+    </p>
+    <div class="signoff">— dari seluruh teman kerja 🎉</div>
+  </div>
+</section>
+
+<section class="section candles-wrap">
+  <div class="candles-title">19 lilin, 19 harapan</div>
+  <div class="candles" id="candleRow"></div>
+  <div class="candles-caption">Tiup pelan-pelan, jangan lupa buat wish 🕯️</div>
+</section>
+
+<section class="section">
+  <div class="wishes-title">Ucapan dari Tim</div>
+  <div class="wish-grid">
+    <div class="wish">Semoga tahun ini jadi tahun penuh kejutan baik buat kamu. Sehat terus dan makin sukses!<span>— Tim Kantor</span></div>
+    <div class="wish">Selamat ulang tahun! Makasih udah selalu bantu-bantu dan bikin kerjaan jadi lebih santai.<span>— Rekan Satu Divisi</span></div>
+    <div class="wish">19 tahun, banyak PR ke depan tapi juga banyak peluang. Semangat terus, Faqih!<span>— Teman Satu Meja</span></div>
+    <div class="wish">Semoga panjang umur, sehat selalu, dan cepat naik jabatan hehe. Happy birthday!<span>— Anak Kantor</span></div>
+  </div>
+</section>
+
+<footer>
+  Dibuat dengan 🎈 khusus untuk hari spesial Faqih
+</footer>
+
+<script>
+  // Confetti
+  const colors = ['#ff6b6b', '#ffd93d', '#845ec2', '#2ec4b6', '#ffa94d', '#ffffff'];
+  const confettiLayer = document.getElementById('confettiLayer');
+  const total = 60;
+  for(let i=0;i<total;i++){
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random()*100 + 'vw';
+    c.style.background = colors[Math.floor(Math.random()*colors.length)];
+    c.style.animationDuration = (4 + Math.random()*5) + 's';
+    c.style.animationDelay = (Math.random()*6) + 's';
+    c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    c.style.width = (6 + Math.random()*6) + 'px';
+    c.style.height = (10 + Math.random()*8) + 'px';
+    confettiLayer.appendChild(c);
+  }
+
+  // Balloons
+  const balloonLayer = document.getElementById('balloonLayer');
+  const balloonColors = ['#ff6b6b','#ffd93d','#2ec4b6','#845ec2','#ffa94d'];
+  for(let i=0;i<8;i++){
+    const b = document.createElement('div');
+    b.className = 'balloon';
+    b.style.left = (Math.random()*90) + 'vw';
+    b.style.animationDuration = (14 + Math.random()*10) + 's';
+    b.style.animationDelay = (Math.random()*10) + 's';
+    b.innerHTML = `<svg width="34" height="46" viewBox="0 0 34 46">
+      <ellipse cx="17" cy="17" rx="16" ry="19" fill="${balloonColors[i % balloonColors.length]}" opacity="0.8"/>
+      <line x1="17" y1="36" x2="17" y2="46" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+    </svg>`;
+    balloonLayer.appendChild(b);
+  }
+
+  // 19 candles
+  const candleRow = document.getElementById('candleRow');
+  for(let i=0;i<19;i++){
+    const c = document.createElement('div');
+    c.className = 'candle';
+    c.style.animationDelay = (Math.random()*1.4) + 's';
+    candleRow.appendChild(c);
+  }
+</script>
+
 </body>
 </html>
